@@ -34,7 +34,9 @@ export type Service = {
 const MISSING = null;
 type Slot = Service | typeof MISSING;
 
-const missing = (count: number): Slot[] => Array.from({ length: count }, () => MISSING);
+/** Names supplied by the owner; no additional capabilities are assumed. */
+const supplied = (names: string[]): Slot[] =>
+  names.map((name) => ({ name, summary: `Explore ${name} with Tekzbyte.` }));
 
 const inventory: Record<CategoryId, Slot[]> = {
   "ai-automation": [
@@ -354,13 +356,76 @@ const inventory: Record<CategoryId, Slot[]> = {
     },
   ],
 
-  "software-development": missing(8),
-  "web-app-development": missing(8),
-  "gaming-interactive": missing(8),
-  "digital-marketing": missing(8),
-  "education-training": missing(8),
-  "products-platforms": missing(8),
-  "it-cloud": missing(8),
+  "software-development": supplied([
+    "Custom Software Development",
+    "SaaS Development",
+    "CRM Development",
+    "ERP Development",
+    "Business Management Systems",
+    "Database Development",
+    "API Development",
+    "Enterprise Software Solutions",
+  ]),
+  "web-app-development": supplied([
+    "Website Development",
+    "E-Commerce Development",
+    "Web Application Development",
+    "Android App Development",
+    "iOS App Development",
+    "Website-to-App Conversion",
+    "Custom Web Portals",
+    "UI/UX Development",
+  ]),
+  "gaming-interactive": supplied([
+    "2D Game Development",
+    "3D Game Development",
+    "Mobile Game Development",
+    "Web Game Development",
+    "Interactive Experiences",
+    "Educational Games",
+    "Game UI/UX",
+    "AI-Powered Gaming",
+  ]),
+  "digital-marketing": supplied([
+    "Search Engine Optimization (SEO)",
+    "Generative Engine Optimization (GEO)",
+    "Social Media Marketing",
+    "Google & Meta Advertising",
+    "Lead Generation",
+    "Content Marketing",
+    "Brand Development",
+    "Marketing Automation",
+  ]),
+  "education-training": supplied([
+    "Programming Training",
+    "Artificial Intelligence Training",
+    "Prompt Engineering",
+    "Web Development Training",
+    "App Development Training",
+    "Freelancing Training",
+    "Digital Marketing Training",
+    "Professional Workshops",
+  ]),
+  "products-platforms": supplied([
+    "AL Optimus Pro",
+    "AI Business Brain",
+    "Tekzbyte Gateway",
+    "Proprietary AI Tools",
+    "Custom SaaS Platforms",
+    "Business Automation Platforms",
+    "Productivity Applications",
+    "Digital Utility Tools",
+  ]),
+  "it-cloud": supplied([
+    "Cloud Computing",
+    "Website Hosting",
+    "Cloud Deployment",
+    "Server Management",
+    "Database Management",
+    "API Integration",
+    "System Maintenance",
+    "Technical Support",
+  ]),
 
   "creative-design": [
     {
@@ -593,9 +658,33 @@ const inventory: Record<CategoryId, Slot[]> = {
     },
   ],
 
-  "business-consulting": missing(8),
-  "wellness-lifestyle": missing(6),
-  "research-innovation": missing(7),
+  "business-consulting": supplied([
+    "Digital Business Consulting",
+    "Technology Consulting",
+    "Business Automation",
+    "Digital Transformation",
+    "Business Strategy",
+    "AI Adoption Consulting",
+    "Workflow Optimization",
+    "Digital Product Consulting",
+  ]),
+  "wellness-lifestyle": supplied([
+    "Meditation Technology",
+    "Digital Wellness Platforms",
+    "Dream Journaling",
+    "Sleep & Relaxation Experiences",
+    "AI-Powered Wellness",
+    "Personal Wellness Applications",
+  ]),
+  "research-innovation": supplied([
+    "AI Research",
+    "Emerging Technology Research",
+    "Experimental AI Development",
+    "New Product Innovation",
+    "Technology Prototyping",
+    "Advanced Software Research",
+    "Intelligent System Development",
+  ]),
 };
 
 export const slugify = (value: string) =>

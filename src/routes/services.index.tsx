@@ -72,8 +72,7 @@ function ServicesPage() {
           </h1>
           <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
             {company.solutionsHighlight} brand solutions: {entries.length} places in{" "}
-            {categories.length} categories. {namedEntries.length} are detailed today; the rest are
-            marked “To be announced”.
+            {categories.length} categories. Explore all {namedEntries.length} services and solutions.
           </p>
           <div role="search" className="relative mt-8 max-w-2xl">
             <Search
