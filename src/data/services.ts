@@ -36,7 +36,13 @@ type Slot = Service | typeof MISSING;
 
 /** Names supplied by the owner; no additional capabilities are assumed. */
 const supplied = (names: string[]): Slot[] =>
-  names.map((name) => ({ name, summary: `Explore ${name} with Tekzbyte.` }));
+  names.map((name) => ({
+    name,
+    summary:
+      name === "Tekzbyte Gateway"
+        ? "Tekzbyte connects you to a third party gateway using tekzbytes service "
+        : `Explore ${name} with Tekzbyte.`,
+  }));
 
 const inventory: Record<CategoryId, Slot[]> = {
   "ai-automation": [
