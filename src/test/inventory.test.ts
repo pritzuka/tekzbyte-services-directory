@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { categories } from "@/data/categories";
-import { entries, entriesIn, namedEntries, relatedTo, slugify } from "@/data/services";
+import { entries, entriesIn, namedEntries, namedIn, relatedTo, slugify } from "@/data/services";
 import { enquiryText, whatsappLink } from "@/lib/contact";
 import { filterEntries } from "@/lib/search";
 
@@ -44,7 +44,10 @@ describe("service inventory", () => {
 
   it("only links to related services that exist", () => {
     for (const entry of namedEntries) {
-      expect(relatedTo(entry)).toHaveLength((entry.service.related ?? []).slice(0, 3).length);
+      const expectedCount = entry.service.related?.length
+        ? Math.min(entry.service.related.length, 3)
+        : Math.min(namedIn(entry.category.id).length - 1, 3);
+      expect(relatedTo(entry)).toHaveLength(expectedCount);
     }
   });
 });
