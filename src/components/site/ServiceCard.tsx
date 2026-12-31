@@ -19,14 +19,16 @@ export function ServiceCard({ entry }: { entry: NamedEntry }) {
       </h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
       <div className="mt-5 flex items-center justify-between gap-3 border-t pt-4 text-sm font-semibold">
-        <Link
-          to="/services/$slug/"
-          params={{ slug }}
-          aria-label={`Details of ${service.name}`}
-          className="inline-flex items-center gap-1.5 hover:text-gold-text"
-        >
-          Details <ArrowRight aria-hidden="true" className="size-4" />
-        </Link>
+        {service.overview || service.offers?.length || service.features?.length || service.useCases?.length || service.audience?.length || service.faqs?.length ? (
+          <Link
+            to="/services/$slug/"
+            params={{ slug }}
+            aria-label={`Details of ${service.name}`}
+            className="inline-flex items-center gap-1.5 hover:text-gold-text"
+          >
+            Details <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        ) : null}
         <Link
           to="/contact/"
           search={{ service: slug }}
