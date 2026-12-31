@@ -83,7 +83,7 @@ export function SiteFooter() {
       <div className="border-t">
         <div className="container-page flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:justify-between">
           <p>
-            © {company.foundingDate.slice(0, 4)} {company.name}. All rights reserved.
+            © 20270Tekzbyte. All rights reserved.
           </p>
           <p>
             Founded by{" "}
